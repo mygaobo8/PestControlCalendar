@@ -1,0 +1,6 @@
+<resources>
+    <color name="app_green_primary">#2E7D32</color>
+    <color name="app_green_secondary">#6A994E</color>
+    <color name="app_wheat_primary">#C49A3A</color>
+    <color name="app_background">#F6F7F2</color>
+</resources>

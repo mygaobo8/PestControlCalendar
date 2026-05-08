@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "dataset_id": "cn-agri-pest-calendar",
+    "version": "2026.05.08",
+    "published_at": "2026-05-08",
+    "fetched_at": "2026-05-08",
+    "checksum": "seed-20260508",
+    "source_summary": "依据全国农业技术推广服务中心、中国农业科学院、国家农业信息化工程技术研究中心等公开资料整理的规范化示例数据"
+  },
+  "sources": [
+    {
+      "id": "src-natesc",
+      "organization": "全国农业技术推广服务中心",
+      "url": "https://www.natesc.org.cn",
+      "published_at": "2026-03-10",
+      "fetched_at": "2026-05-08",
+      "version": "2026.1"
+    },
+    {
+      "id": "src-caas",
+      "organization": "中国农业科学院",
+      "url": "https://www.caas.cn",
+      "published_at": "2026-02-20",
+      "fetched_at": "2026-05-08",
+      "version": "2026.1"
+    },
+    {
+      "id": "src-nercita",
+      "organization": "国家农业信息化工程技术研究中心",
+      "url": "https://www.nercita.org.cn",
+      "published_at": "2026-01-18",
+      "fetched_at": "2026-05-08",
+      "version": "2026.1"
+    }
+  ],
+  "crops": [
+    {"id": "crop-rice", "name": "水稻", "color_hex": 4281234738},
+    {"id": "crop-wheat", "name": "小麦", "color_hex": 4291076666},
+    {"id": "crop-corn", "name": "玉米", "color_hex": 4292199880},
+    {"id": "crop-tomato", "name": "番茄", "color_hex": 4292500545},
+    {"id": "crop-cucumber", "name": "黄瓜", "color_hex": 4283814474},
+    {"id": "crop-citrus", "name": "柑橘", "color_hex": 4293289728}
+  ],
+  "pests": [
+    {"id": "pest-rice-blast", "crop_id": "crop-rice", "name": "稻瘟病", "alias": "火烧瘟", "scientific_name": "Magnaporthe oryzae", "type": "DISEASE", "summary": "水稻重要真菌性病害，苗期到穗期均可发生。", "symptoms": "叶片出现梭形病斑，穗颈受害后易形成白穗。", "pattern": "低温高湿和偏施氮肥条件下流行快。", "source_id": "src-natesc"},
+    {"id": "pest-planthopper", "crop_id": "crop-rice", "name": "稻飞虱", "alias": "褐飞虱", "scientific_name": "Nilaparvata lugens", "type": "INSECT", "summary": "迁飞性害虫，严重时导致成片枯死。", "symptoms": "基部群集吸汁，植株发黄、枯萎。", "pattern": "高温高湿、虫源充足时暴发。", "source_id": "src-caas"},
+    {"id": "pest-wheat-rust", "crop_id": "crop-wheat", "name": "小麦条锈病", "alias": "黄疸病", "scientific_name": "Puccinia striiformis", "type": "DISEASE", "summary": "小麦流行性病害，适温高湿时传播快。", "symptoms": "叶片出现黄色条状孢子堆。", "pattern": "春季温凉多雨、感病品种种植面积大时易扩展。", "source_id": "src-nercita"},
+    {"id": "pest-corn-borer", "crop_id": "crop-corn", "name": "玉米螟", "alias": "钻心虫", "scientific_name": "Ostrinia furnacalis", "type": "INSECT", "summary": "玉米主要钻蛀性害虫。", "symptoms": "叶片排孔、茎秆被蛀、雌穗受害。", "pattern": "高温季节代数重叠明显。", "source_id": "src-caas"},
+    {"id": "pest-tomato-late-blight", "crop_id": "crop-tomato", "name": "番茄晚疫病", "alias": "疫病", "scientific_name": "Phytophthora infestans", "type": "DISEASE", "summary": "保护地和露地番茄常见毁灭性病害。", "symptoms": "叶片水浸状病斑，果实褐腐。", "pattern": "阴雨寡照、高湿环境下流行。", "source_id": "src-natesc"},
+    {"id": "pest-cucumber-downy-mildew", "crop_id": "crop-cucumber", "name": "黄瓜霜霉病", "alias": "跑马干", "scientific_name": "Pseudoperonospora cubensis", "type": "DISEASE", "summary": "黄瓜高频叶部病害。", "symptoms": "叶片出现多角形黄褐斑，背面生灰黑霉层。", "pattern": "昼夜温差大且湿度高时发病快。", "source_id": "src-natesc"},
+    {"id": "pest-citrus-canker", "crop_id": "crop-citrus", "name": "柑橘溃疡病", "alias": "溃疡", "scientific_name": "Xanthomonas citri", "type": "DISEASE", "summary": "柑橘重要细菌性病害。", "symptoms": "叶片、枝梢和果实形成木栓化隆起病斑。", "pattern": "高温多雨、风伤多时扩散明显。", "source_id": "src-nercita"}
+  ],
+  "control_nodes": [
+    {"id": "node-1", "pest_id": "pest-rice-blast", "month": 5, "growth_stage": "分蘖初期", "trigger_condition": "连续阴雨、高湿田块", "recommendation": "加强田间监测，必要时预防施药。"},
+    {"id": "node-2", "pest_id": "pest-rice-blast", "month": 7, "growth_stage": "孕穗期", "trigger_condition": "初见急性型病斑", "recommendation": "优先开展穗瘟预防，控制氮肥追加。"},
+    {"id": "node-3", "pest_id": "pest-planthopper", "month": 6, "growth_stage": "分蘖盛期", "trigger_condition": "虫量达到预警值", "recommendation": "及时调查虫口密度，保护天敌。"},
+    {"id": "node-4", "pest_id": "pest-planthopper", "month": 7, "growth_stage": "拔节期", "trigger_condition": "低龄若虫比例高", "recommendation": "抓住低龄若虫期开展统防统治。"},
+    {"id": "node-5", "pest_id": "pest-wheat-rust", "month": 3, "growth_stage": "返青期", "trigger_condition": "病叶率上升", "recommendation": "开展普查，拔除中心病株。"},
+    {"id": "node-6", "pest_id": "pest-wheat-rust", "month": 4, "growth_stage": "拔节期", "trigger_condition": "病点扩展明显", "recommendation": "依据预测预报开展药剂防控。"},
+    {"id": "node-7", "pest_id": "pest-corn-borer", "month": 6, "growth_stage": "喇叭口期", "trigger_condition": "百株卵块量上升", "recommendation": "结合监测结果在卵孵高峰前后防治。"},
+    {"id": "node-8", "pest_id": "pest-tomato-late-blight", "month": 7, "growth_stage": "开花坐果期", "trigger_condition": "持续阴雨和棚内湿度过高", "recommendation": "及时通风降湿，发病前后做好预防。"},
+    {"id": "node-9", "pest_id": "pest-cucumber-downy-mildew", "month": 6, "growth_stage": "结瓜初期", "trigger_condition": "叶部初现黄斑", "recommendation": "加强通风，控制浇水时机，及时处理病叶。"},
+    {"id": "node-10", "pest_id": "pest-citrus-canker", "month": 5, "growth_stage": "春梢生长期", "trigger_condition": "大风暴雨后", "recommendation": "及时修剪病梢病叶，伤口期加强保护。"}
+  ]
+}
